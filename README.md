@@ -119,11 +119,15 @@ Antes de confirmar nada, la Flow revisa:
 
 ---
 
+
 ## 📸 Capturas
 
-_Pendiente: subir las imágenes a la carpeta `capturas/` y enlazarlas aquí con rutas relativas._
+![Captura de la app 1](<Capturas/WhatsApp Image 2026-12-04 at 16.54.49.jpeg>)
 
----
+![Captura de la app 2](<Capturas/WhatsApp Image 2026-12-04 at 17.03.53.jpeg>)
+
+![Captura de la app 3](<Capturas/WhatsApp Image 2026-12-04 at 17.17.26.jpeg>)
+
 
 ## 🔭 Siguientes pasos
 
