@@ -1,19 +1,29 @@
-```markdown
-# Ficha del Build con IA
+# 🏟️ Canchas El Golazo · Ficha del Build con IA
 
-## Equipo
-Canchas El golazo
+> Flow para gestionar las reservas de canchas de fútbol de forma rápida, clara y sin errores de coordinación.
 
-## Integrantes
-- Nicolas Gutierrez Ramirez
-- Santiago Rivera Hernandez
-- Daniel Castaneda londono
-- Miguel Angel Rueda Colonia
+---
 
-## App en PartyRock
-https://partyrock.aws/u/DanielCL/4-cXInhhp0Qe/Gestion-de-Reservas-de-Canchas
+## 👥 Equipo
 
-## Problema
+**Canchas El Golazo**
+
+## 🧑‍🤝‍🧑 Integrantes
+
+| # | Nombre | Código de pasaporte |
+|:-:|--------|---------------------|
+| 1 | Nicolas Gutierrez Ramirez | _Pendiente_ |
+| 2 | Santiago Rivera Hernandez | _Pendiente_ |
+| 3 | Daniel Castaneda londono | _Pendiente_ |
+| 4 | Miguel Angel Rueda Colonia | _Pendiente_ |
+
+## 🚀 App en PartyRock
+
+🔗 [Abrir la app](https://partyrock.aws/u/DanielCL/4-cXInhhp0Qe/Gestion-de-Reservas-de-Canchas)
+
+---
+
+## ❗ Problema
 
 **¿Qué pasa?**
 
@@ -27,47 +37,100 @@ Le ocurre principalmente a dueños y administradores de negocios locales de alqu
 
 Esta Flow, Canchas El Golazo, ayuda directamente al negocio de alquiler de canchas, dándole una herramienta simple para capturar cada reserva con todos los datos necesarios (cliente, cédula, cancha, fecha, hora, duración y jugadores), validar automáticamente inconsistencias (cruces de horario, antelación mínima, número insuficiente de jugadores) y generar tanto un comprobante atractivo para el cliente como un registro interno ordenado para el negocio. En consecuencia, también beneficia al cliente final, que recibe una confirmación clara y confiable de su reserva, evitando malentendidos o conflictos de horario.
 
-## Cómo funciona
+---
 
-El cliente ingresa a la Flow y encuentra un formulario simple de reserva. Primero completa sus datos personales: nombre completo y número de cédula. Luego selecciona la cancha que desea alquilar entre las tres opciones disponibles (Cancha 1 - Fútbol 5, Cancha 2 - Fútbol 7, Cancha 3 - Fútbol 11), indica la fecha y hora en que quiere jugar, elige la duración del alquiler (mínimo 1 hora) y escribe el número de jugadores que participarán. Opcionalmente, puede agregar notas adicionales como requerimientos especiales.
+## ⚙️ Cómo funciona
 
-Antes de confirmar nada, la Flow valida automáticamente la información ingresada: revisa que la fecha sea coherente, recuerda que debe reservarse con al menos 2 horas de antelación, verifica que la cancha elegida esté libre comparando con los horarios que el negocio ya tiene registrados como ocupados, y confirma que el número de jugadores cumpla el mínimo requerido según el tipo de cancha (10 para fútbol 5, 14 para fútbol 7, 22 para fútbol 11).
+### 1️⃣ Ingreso de datos
+El cliente ingresa a la Flow y encuentra un formulario simple de reserva:
 
-Si todo está en orden, la Flow genera dos resultados al mismo tiempo: un comprobante de reserva vistoso y amigable para el cliente, con todos los datos de su reserva confirmada, y un registro interno en formato de tabla para que el negocio lleve su propio historial organizado de reservas.
+- 🪪 **Datos personales:** nombre completo y número de cédula.
+- 🏟️ **Cancha:** una de las tres opciones disponibles (ver tabla abajo).
+- 📅 **Fecha y hora** en que quiere jugar.
+- ⏱️ **Duración** del alquiler (mínimo 1 hora).
+- 👟 **Número de jugadores** que participarán.
+- 📝 **Notas** adicionales (opcional), por ejemplo requerimientos especiales.
 
-Si en cambio se detecta algún problema (por ejemplo, un cruce de horario o jugadores insuficientes), la Flow no genera el comprobante ni el registro. En su lugar, muestra un recuadro especial de errores de reserva, con una lista clara y numerada de cada inconsistencia encontrada junto con una sugerencia para solucionarla, como cambiar de horario, aumentar jugadores o elegir otra cancha.
+| Cancha | Tipo | Jugadores mínimos |
+|--------|------|:-----------------:|
+| Cancha 1 | Fútbol 5 | 10 |
+| Cancha 2 | Fútbol 7 | 14 |
+| Cancha 3 | Fútbol 11 | 22 |
 
-## Prompts
+### 2️⃣ Validación automática
+Antes de confirmar nada, la Flow revisa:
 
-**Widget:** [nombre pendiente]
+- ✅ Que la fecha sea coherente.
+- ⏰ Que la reserva tenga al menos **2 horas de antelación**.
+- 🔍 Que la cancha esté libre, comparando con los horarios ya registrados como ocupados.
+- 👥 Que el número de jugadores cumpla el mínimo de su tipo de cancha.
 
-Crear una aplicacion para la gestion de un negocio de alquiler de canchas de futbol, el negocio basicamente necesita una aplicacion para optimizar el tema de alquilar canchas de futbol a sus clientes, llevando un registro primero de los usuarios y cada usuario la hora, fecha y cancha que alquilo
+### 3️⃣ Resultado
 
-Vale mira, las variables que se le van a pedir al usuario para reservar exitosamente la cancha son: El nombre de quien lo reserva, la cancha que se reserva, la cedula de la persona que reserva, la fecha, la hora, el numero de personas que van a jugar. Ademas ajustalo para que se vea visualmente mas bonito y llamativo. El nombre dejalo como "Canchas el golazo"
+| Si todo está bien ✅ | Si hay un problema ❌ |
+|----------------------|------------------------|
+| Se genera un **comprobante de reserva** llamativo para el cliente. | No se genera comprobante ni registro. |
+| Se genera un **registro interno** en tabla para el historial del negocio. | Aparece un **recuadro rojo de errores** con una lista numerada de inconsistencias. |
+| | Cada error incluye una **sugerencia** para solucionarlo: cambiar de horario, aumentar jugadores o elegir otra cancha. |
 
-Bueno mira, vamos a ajustar pequeños detalles, el primero seria que al usuario entrar y ver las canchas, solo lle aparezcan las canchas disponibles para que por ejemplo dos personas no vayan a reservar la misma cancha en los mismos horarios. Segundo que la cancha se tenga que registrar con minimo 1 hora de alquiler. Tercero que la fecha sea futura, que no se puedan fechas pasadas y reservar la cancha con minimo 2 horas de antelacion
+---
 
-Bien, ahora necesito que coincida el tema de los numeros de jugadores, si es futbol 5 necesita minimo 10 jugadores, si es futbol 7, necesita minimo 14 jugadores, creo que ya me entiendes como funciona. Ahora necesito que cuando haya inconsistencias a la hora de reservar los muestres en otro recuadro, no en el de comprobante de reserva ni en el registro interno, tipo que haya otro recuadro para cuando haya errores y que se vean bien bonitos enumerados.
+## 🧠 Prompts
 
-Ahora, para ya ir finalizando, quiero que el comprobante de reserva y el registro interno se vean bien visualmente, que se vean llamativos. Que los Errores de reserva se vean en color rojo si hay errores, que el recuadro se vea de color rojo.
+> 📌 **Widget:** _[nombre pendiente]_
 
-## Cómo probarla
+### Prompt 1 · Creación de la app
+> Crear una aplicacion para la gestion de un negocio de alquiler de canchas de futbol, el negocio basicamente necesita una aplicacion para optimizar el tema de alquilar canchas de futbol a sus clientes, llevando un registro primero de los usuarios y cada usuario la hora, fecha y cancha que alquilo
 
-Para probar la Flow, simplemente completa los campos del formulario como si fueras un cliente real haciendo una reserva. Ingresa un nombre y una cédula de prueba, selecciona una cancha (por ejemplo, Cancha 1 - Fútbol 5), elige una fecha futura y una hora que cumpla con al menos 2 horas de antelación respecto al momento actual, selecciona la duración del alquiler, y escribe un número de jugadores acorde al tipo de cancha elegida (mínimo 10 para fútbol 5, 14 para fútbol 7, 22 para fútbol 11). Puedes dejar las notas adicionales en blanco o agregar algo como "llevan balón propio".
+### Prompt 2 · Variables y estilo
+> Vale mira, las variables que se le van a pedir al usuario para reservar exitosamente la cancha son: El nombre de quien lo reserva, la cancha que se reserva, la cedula de la persona que reserva, la fecha, la hora, el numero de personas que van a jugar. Ademas ajustalo para que se vea visualmente mas bonito y llamativo. El nombre dejalo como "Canchas el golazo"
 
-Para ver el funcionamiento completo, te recomiendo probar dos escenarios:
+### Prompt 3 · Disponibilidad y reglas de tiempo
+> Bueno mira, vamos a ajustar pequeños detalles, el primero seria que al usuario entrar y ver las canchas, solo lle aparezcan las canchas disponibles para que por ejemplo dos personas no vayan a reservar la misma cancha en los mismos horarios. Segundo que la cancha se tenga que registrar con minimo 1 hora de alquiler. Tercero que la fecha sea futura, que no se puedan fechas pasadas y reservar la cancha con minimo 2 horas de antelacion
 
-**Escenario exitoso:** completa todos los datos correctamente, cumpliendo fecha futura, antelación mínima, duración de al menos 1 hora y número de jugadores suficiente. Si quieres simular disponibilidad, puedes dejar vacío o escribir algo distinto en el campo "Horarios Ya Ocupados". Deberías ver aparecer el Comprobante de Reserva y el Registro Interno con el diseño llamativo y los datos confirmados.
+### Prompt 4 · Número de jugadores
+> Bien, ahora necesito que coincida el tema de los numeros de jugadores, si es futbol 5 necesita minimo 10 jugadores, si es futbol 7, necesita minimo 14 jugadores, creo que ya me entiendes como funciona. Ahora necesito que cuando haya inconsistencias a la hora de reservar los muestres en otro recuadro, no en el de comprobante de reserva ni en el registro interno, tipo que haya otro recuadro para cuando haya errores y que se vean bien bonitos enumerados.
 
-**Escenario con errores:** intenta reservar con menos jugadores de los requeridos para la cancha elegida, o escribe en "Horarios Ya Ocupados" un horario que coincida exactamente con la cancha, fecha y hora que estás reservando, para simular un cruce. En este caso, el recuadro de Comprobante y Registro Interno mostrarán un mensaje breve de rechazo, y el recuadro de Errores de Reserva mostrará la alerta visual con la lista numerada de inconsistencias encontradas y sus sugerencias de corrección.
+### Prompt 5 · Diseño final
+> Ahora, para ya ir finalizando, quiero que el comprobante de reserva y el registro interno se vean bien visualmente, que se vean llamativos. Que los Errores de reserva se vean en color rojo si hay errores, que el recuadro se vea de color rojo.
 
-Así puedes confirmar que tanto el flujo exitoso como el de validación de errores funcionan correctamente.
+---
 
-## Capturas
+## 🧪 Cómo probarla
 
-_Pendiente._
+### Paso a paso
+1. Completa el formulario como si fueras un cliente real.
+2. Ingresa un **nombre** y una **cédula** de prueba.
+3. Selecciona una cancha, por ejemplo **Cancha 1 - Fútbol 5**.
+4. Elige una **fecha futura** y una **hora** con al menos 2 horas de antelación.
+5. Selecciona la **duración** (mínimo 1 hora).
+6. Escribe un número de jugadores acorde al tipo de cancha.
+7. Opcional: en notas escribe algo como `llevan balón propio`.
 
-## Siguiente paso
+### 🟢 Escenario exitoso
+- Completa todos los datos correctamente (fecha futura, antelación mínima, duración de al menos 1 hora y jugadores suficientes).
+- Si quieres simular disponibilidad, deja vacío el campo **"Horarios Ya Ocupados"** o escribe algo distinto.
+- **Resultado esperado:** aparecen el **Comprobante de Reserva** y el **Registro Interno** con los datos confirmados.
 
-_Pendiente._
-```
+### 🔴 Escenario con errores
+- Opción A: reserva con menos jugadores de los requeridos para la cancha elegida.
+- Opción B: en **"Horarios Ya Ocupados"** escribe un horario que coincida exactamente con la cancha, fecha y hora que estás reservando.
+- **Resultado esperado:** el Comprobante y el Registro Interno muestran un mensaje breve de rechazo, y el recuadro de **Errores de Reserva** muestra la alerta roja con la lista numerada de inconsistencias y sus sugerencias.
+
+---
+
+## 📸 Capturas
+
+_Pendiente: subir las imágenes a la carpeta `capturas/` y enlazarlas aquí con rutas relativas._
+
+---
+
+## 🔭 Siguientes pasos
+
+Una vez que hayas probado la Flow y confirmes que funciona como esperas, el siguiente paso es publicarla para poder compartirla con tu equipo o clientes. Mientras esté en modo privado, solo tú puedes verla y usarla; al publicarla, podrás generar un enlace para compartirla con otras personas que tengan cuenta en PartyRock.
+
+También vale la pena considerar algunas mejoras a futuro, dependiendo de cómo evolucione el negocio. Por ejemplo, se podría ampliar el campo de "Horarios Ya Ocupados" para que el negocio lo actualice fácilmente antes de cada jornada, agregar precios por cancha y horario para que el comprobante incluya el costo total del alquiler, o incorporar un recordatorio de pago o política de cancelación en el mensaje de confirmación.
+
+> ⚠️ **Limitación actual:** dado que PartyRock no tiene conexión a bases de datos ni verifica la hora real del sistema, la validación de disponibilidad y de fecha/hora depende de que el negocio actualice manualmente el campo de horarios ocupados y de que el cliente ingrese fecha y hora correctas. Si el negocio crece y necesita una validación 100% automática y en tiempo real contra una base de datos, el siguiente paso natural sería migrar esta lógica a una aplicación con backend propio.
+
+Por ahora, te recomiendo usar esta Flow tal como está para organizar las reservas de forma mucho más clara y visual que antes, e ir ajustándola con pequeños cambios según la retroalimentación que recibas al usarla en el día a día del negocio.
